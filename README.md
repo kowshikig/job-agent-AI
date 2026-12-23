@@ -1,6 +1,11 @@
 # Job application agent
 
 Paste a job link or description to see how a resume matches it. The agent picks key skills, checks them with a tool, and asks for approval before saving.
+<img width="1264" height="940" alt="Screenshot 2026-12-23 at 2 13 03 PM" src="https://github.com/user-attachments/assets/bac30f4a-e083-4192-9bc5-65d59f28394c" />
+<img width="1240" height="855" alt="Screenshot 2026-12-23 at 2 10 06 PM" src="https://github.com/user-attachments/assets/bed381ac-dd1d-4b39-9e80-ae2a7611fec8" />
+<img width="1251" height="934" alt="Screenshot 2026-12-23 at 2 15 44 PM" src="https://github.com/user-attachments/assets/37251f38-e851-4860-990d-b77cfcacd1eb" />
+
+
 
 ## Features
 - Reads job pages from a link, with pasting as a fallback
