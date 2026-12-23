@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Dashboard } from './Dashboard'
-import { Tracker } from './Tracker'
+import { Tracker, readItems, writeItems } from './Tracker'
 import { Resume } from './Resume'
 import './style.css'
 
@@ -119,11 +119,14 @@ function App() {
           ))}
         </div>
       )}
-      
       {run?.status === 'approval' && (
         <section>
           <h2>Save this to your tracker?</h2>
-          <button disabled={busy} onClick={async () => { if (await call('/api/approve', { id: run.id, approved: true })) setTab('tracker') }}>Save</button>
+          <button disabled={busy} onClick={async () => { const entry = JSON.parse(run.pending!)
+            if (await call('/api/approve', { id: run.id, approved: true })) {
+              writeItems([...readItems(), { ...entry, savedAt: new Date().toISOString() }])
+              setTab('tracker')
+            } }}>Save</button>
           <button className="secondary" disabled={busy} onClick={() => call('/api/approve', { id: run.id, approved: false })}>Don’t save</button>
         </section>
       )}

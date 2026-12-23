@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 
 const URL_ = process.env.LLM_URL || 'https://api.groq.com/openai/v1/chat/completions'
 const str = { type: 'string' }, list = { type: 'array', items: str }
@@ -19,15 +19,6 @@ export async function checkSkills({ skills }, text) {
   return { matched: skills.filter(has), missing: skills.filter(s => !has(s)) }
 }
 
-async function save(entry) {
-  let all = []
-  try { all = JSON.parse(await readFile('applications.json', 'utf8')) }
-  catch (e) { if (e.code !== 'ENOENT') throw e }
-  all.push({ ...entry, savedAt: new Date().toISOString() })
-  await writeFile('applications.json', JSON.stringify(all, null, 2))
-  return { saved: true }
-}
-
 export const start = (job, resume) => ({ resume, steps: [], queue: [], turns: 0, messages: [
   { role: 'system', content: SYSTEM }, { role: 'user', content: job }] })
 
@@ -37,7 +28,7 @@ async function execute(run, call, approved) {
   try {
     const args = JSON.parse(call.function.arguments)
     if (name === 'check_skills') result = await checkSkills(args, run.resume)
-    else if (name === 'save_application') result = approved ? await save(args) : { saved: false, reason: 'User rejected' }
+    else if (name === 'save_application') result = approved ? { saved: true } : { saved: false, reason: 'User rejected' }
     else result = { error: 'Unknown tool' }
   } catch (e) { result = { error: e.message } }
   run.steps.push({ tool: name, input: call.function.arguments, output: JSON.stringify(result) })
