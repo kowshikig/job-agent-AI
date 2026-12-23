@@ -119,9 +119,7 @@ function App() {
           ))}
         </div>
       )}
-      {run && <ol>{run.steps.map((s, i) => (
-        <li key={i}><details><summary>{s.tool}</summary><pre>{s.input}{'\n'}{s.output}</pre></details></li>
-      ))}</ol>}
+      
       {run?.status === 'approval' && (
         <section>
           <h2>Save this to your tracker?</h2>
