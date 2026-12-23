@@ -1,18 +1,37 @@
 # Job application agent
-Paste a job description. The agent picks the key skills, checks them against `resume.txt` with a tool, and saves to a tracker only after you approve.
 
-React, TypeScript, Vite, Node, tool calling on Groq (no agent framework).
+Paste a job link or description to see how a resume matches it. The agent picks key skills, checks them with a tool, and asks for approval before saving.
+<img width="1264" height="940" alt="Screenshot 2026-12-23 at 2 13 03 PM" src="https://github.com/user-attachments/assets/bac30f4a-e083-4192-9bc5-65d59f28394c" />
 
-## Run (Node 20.6+)
+
+
+
+## Features
+- Reads job pages from a link, with pasting as a fallback
+- Match percentage with matched and missing skills
+- Job dashboard: experience, location, work mode, posted date, expiry and salary
+- Application tracker with add and delete
+- Every tool call is visible in the UI
+
+## Tech
+React, TypeScript, Vite, Node, and tool calling with gpt-oss-120b on Groq (no agent framework).
+
+## Run locally (Node 20.6+)
 1. `npm install`
 2. Copy `.env.example` to `.env` and add a free key from console.groq.com
-3. `npm run server` in one terminal, `npm run dev` in another
-4. `npm run eval` runs three test cases
+3. Edit `resume.txt` with your own experience
+4. Run `npm run server` and `npm run dev` in separate terminals
+5. Run `npm run eval` to test the agent
 
-## Design
-- Human approval before anything is written
-- Tool errors go back to the model; the loop is capped at 6 model turns
-- Every tool call is shown in the UI
+## Design decisions
+- The agent can't save a match without user approval
+- Tool errors go back to the model, and the loop is capped at 6 turns
+- The link reader blocks private network addresses
 
-## Limits
-Keyword matching misses synonyms. Runs are held in memory. Local use only.
+## Limitations
+- Skill matching relies mostly on exact words
+- Some job sites block link reading
+- Dashboard details come from text patterns and can be wrong
+- Built for local use
+
+Built with AI assistance.
