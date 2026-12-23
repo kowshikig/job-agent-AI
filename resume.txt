@@ -1,0 +1,2 @@
+Frontend engineer. React, TypeScript, JavaScript, HTML, CSS, REST APIs, Git, GitHub, CI/CD, Vite, npm, GitHub Copilot, Jira.
+Cut a screen's load time from 5s to 2s. Migrated an entire application from JavaScript to TypeScript.
