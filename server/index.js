@@ -23,4 +23,4 @@ http.createServer(async (req, res) => {
     if (out.status === 'approval') runs.set(id, run)
     send(200, { id, ...out })
   } catch (e) { send(500, { error: e.message }) }
-}).listen(3001, '127.0.0.1', () => console.log('Agent server on :3001'))
+}).listen(port, process.env.PORT ? '0.0.0.0' : '127.0.0.1', () => console.log(`Agent server on :${port}`))
