@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Dashboard } from './Dashboard'
 import { Tracker } from './Tracker'
+import { Resume } from './Resume'
 import './style.css'
 
 type Step = { tool: string; input: string; output: string }
@@ -25,6 +26,11 @@ function CountUp({ to }: { to: number }) {
 
 function App() {
   const [link, setLink] = useState('')
+  const [resume, setResume] = useState(() => { try { return localStorage.getItem('resume') ?? '' } catch { return '' } })
+  const updateResume = (text: string) => {
+    setResume(text); setRun(null); setMatch(null)
+    try { localStorage.setItem('resume', text) } catch { /* storage unavailable */ }
+  }
   const [tab, setTab] = useState<'check' | 'tracker'>('check')
   const [job, setJob] = useState('')
   const [run, setRun] = useState<Run | null>(null)
@@ -64,7 +70,7 @@ function App() {
         return
       }
     }
-    await call('/api/run', { job: text })
+    await call('/api/run', { job: text, resume })
   }
 
   const total = match ? match.matched.length + match.missing.length : 0
@@ -81,10 +87,11 @@ function App() {
       <div hidden={tab !== 'check'}>
       <h1>Is this job for you?</h1>
       <p className="lead">Drop in a job link and see how your resume matches.</p>
+      <Resume value={resume} onChange={updateResume} />
       <form onSubmit={e => { e.preventDefault(); check() }}>
         <div className="search">
           <input type="url" aria-label="Job link" placeholder="Paste the job link" value={link} onChange={e => setLink(e.target.value)} />
-          <button disabled={busy || (!link.trim() && !job.trim())}>{busy ? 'Working…' : 'Check'}</button>
+          <button disabled={busy || !resume.trim() || (!link.trim() && !job.trim())}>{busy ? 'Working…' : 'Check'}</button>
         </div>
         {(link || job || run || error) && (
           <button type="button" className="secondary" disabled={busy}
@@ -128,3 +135,4 @@ function App() {
   )
 }
 createRoot(document.getElementById('root')!).render(<App />)
+
