@@ -10,11 +10,12 @@ let passed = 0
 for (const [job, yes, no] of cases) {
   try {
     const out = await advance(start(job))
+    if (!out.pending) throw new Error(`No save request. Agent said: ${out.answer}`)
     const r = JSON.parse(out.pending)
     const has = (l, s) => l.some(x => x.toLowerCase().includes(s))
     const ok = yes.every(s => has(r.matched, s)) && no.every(s => has(r.missing, s) && !has(r.matched, s))
     passed += ok
-    console.log(ok ? 'PASS' : 'FAIL', job)
+    console.log(ok ? 'PASS' : 'FAIL', job, ok ? '' : out.pending)
   } catch (e) { console.log('FAIL', job, e.message) }
   await new Promise(r => setTimeout(r, 5000))
 }
